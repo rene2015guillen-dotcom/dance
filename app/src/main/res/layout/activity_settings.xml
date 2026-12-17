@@ -19,9 +19,13 @@
     <EditText android:id="@+id/baseUrl" style="@style/Field" android:inputType="textUri" />
     <TextView style="@style/Hint" android:text="Leave as is unless Kling's console shows a different address for your account." />
 
-    <TextView style="@style/Label" android:text="Model" />
+    <TextView style="@style/Label" android:text="Video model" />
     <EditText android:id="@+id/model" style="@style/Field" android:inputType="text" />
     <TextView style="@style/Hint" android:text="The image-to-video model name from Kling's API docs." />
+
+    <TextView style="@style/Label" android:text="Image model" />
+    <EditText android:id="@+id/imageModel" style="@style/Field" android:inputType="text" />
+    <TextView style="@style/Hint" android:text="Used to place the person in the chosen background. It must support a subject reference image." />
 
     <Button android:id="@+id/saveKeys" android:layout_width="match_parent" android:layout_height="56dp"
         android:layout_marginTop="24dp" android:text="Save" android:textColor="#FFFFFF" android:backgroundTint="@color/hot" />

@@ -1,6 +1,6 @@
 # Dance Booth
 
-An Android app (Android 10+) that turns a photo of a person into a short video of them dancing, using your own Kling AI developer API keys.
+An Android app (Android 10+): pick a photo of a person, a song from your phone, a background and a dance style, and get a video of them dancing to your song. It uses your own Kling AI developer API keys.
 
 ## Install
 
@@ -9,11 +9,14 @@ Download [DanceBooth.apk](https://github.com/rene2015guillen-dotcom/dance/raw/ma
 ## Use
 
 1. Open **Settings** in the app and paste your Kling Access Key and Secret Key (from Kling's developer console). They stay on your phone.
-2. Tap the box to pick a photo of one person (full body works best).
-3. Pick a dance style and length, confirm the person is OK with it, and tap **Make them dance**.
-4. When the video is ready, tap **Save** (Movies/Dance Booth) or **Share**.
+2. Pick a photo of one person (face clearly visible, full body works best).
+3. Pick a song from your phone and slide to the part you want. The app finds its tempo.
+4. Pick a background (or describe your own) and a dance style: pop, hip-hop, reggaeton, salsa, bachata, cumbia, merengue, K-pop style, disco, breakdance, ballet, line dance or freestyle.
+5. Confirm the person is OK with it and tap **Make them dance**.
+6. The app places the person in the scene, has Kling animate the dance at the song's tempo, then adds your song to the video on the phone.
+7. Tap **Save** (Movies/Dance Booth) or **Share**.
 
-Each video uses credits from your Kling API account. Videos have no music.
+Each video uses Kling API credits for one image and one video. Dance routines are original; use music you're allowed to share if you post the result.
 
 ## Build
 

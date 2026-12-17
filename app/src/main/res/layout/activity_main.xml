@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/scroll"
     android:layout_width="match_parent" android:layout_height="match_parent"
     android:fillViewport="true">
 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
@@ -18,34 +19,55 @@
         </LinearLayout>
         <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="6dp" android:textColor="#FFFFFF" android:textSize="16sp"
-            android:text="Pick a photo of a person, choose a groove, and get back a short video of them dancing." />
+            android:text="Your photo, your song, your scene: watch yourself dance to it." />
     </LinearLayout>
 
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
         android:orientation="vertical" android:padding="20dp">
 
-        <FrameLayout android:id="@+id/photoBox" android:layout_width="match_parent" android:layout_height="320dp"
+        <TextView style="@style/Label" android:layout_marginTop="0dp" android:text="1. Photo" />
+        <FrameLayout android:id="@+id/photoBox" android:layout_width="match_parent" android:layout_height="300dp"
             android:background="@drawable/box" android:clickable="true" android:focusable="true"
             android:contentDescription="Choose a photo" android:padding="4dp">
             <TextView android:id="@+id/placeholder" android:layout_width="match_parent" android:layout_height="match_parent"
                 android:gravity="center" android:padding="24dp" android:textSize="17sp" android:textColor="@color/hot"
-                android:text="Tap to choose a photo\n\nOne clear person, full body if you can" />
+                android:text="Tap to choose a photo\n\nOne person, face clearly visible, full body if you can" />
             <ImageView android:id="@+id/photo" android:layout_width="match_parent" android:layout_height="match_parent"
                 android:scaleType="fitCenter" android:visibility="gone" android:contentDescription="Your photo" />
         </FrameLayout>
 
-        <TextView style="@style/Label" android:text="Dance style" />
-        <RadioGroup android:id="@+id/styleGroup" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:checkedButton="@+id/stylePop">
-            <RadioButton android:id="@+id/stylePop" style="@style/Chip" android:text="Late-'90s pop" />
-            <RadioButton android:id="@+id/styleHipHop" style="@style/Chip" android:text="Hip-hop groove" />
-            <RadioButton android:id="@+id/styleDisco" style="@style/Chip" android:text="Disco" />
-            <RadioButton android:id="@+id/styleFree" style="@style/Chip" android:text="Freestyle" />
-        </RadioGroup>
+        <TextView style="@style/Label" android:text="2. Song" />
+        <Button android:id="@+id/pickSong" android:layout_width="match_parent" android:layout_height="52dp"
+            android:text="Choose a song from your phone" android:textColor="@color/ink" android:backgroundTint="@color/sky" />
+        <LinearLayout android:id="@+id/songBox" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:visibility="gone" android:layout_marginTop="10dp">
+            <TextView android:id="@+id/songName" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textSize="15sp" android:textStyle="bold" />
+            <SeekBar android:id="@+id/songStart" android:layout_width="match_parent" android:layout_height="48dp"
+                android:contentDescription="Where in the song the dance starts" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+                <TextView android:id="@+id/songStartLabel" android:layout_width="0dp" android:layout_weight="1"
+                    android:layout_height="wrap_content" android:textSize="14sp" android:textColor="@color/muted" />
+                <Button android:id="@+id/songPreview" android:layout_width="wrap_content" android:layout_height="48dp"
+                    android:text="Listen" android:textColor="@color/ink" android:backgroundTint="#FFFFFF" />
+            </LinearLayout>
+        </LinearLayout>
+        <TextView style="@style/Hint" android:layout_marginTop="6dp"
+            android:text="Slide to the part of the song you want, like the chorus. Use music you're allowed to share if you post the video." />
 
-        <TextView style="@style/Label" android:text="Length" />
+        <TextView style="@style/Label" android:text="3. Background" />
+        <Spinner android:id="@+id/sceneSpinner" android:layout_width="match_parent" android:layout_height="52dp"
+            android:background="@drawable/box" android:paddingStart="12dp" />
+        <EditText android:id="@+id/customScene" style="@style/Field" android:layout_marginTop="8dp"
+            android:hint="e.g. a snowy mountain top at sunrise" android:inputType="textCapSentences" android:visibility="gone" />
+
+        <TextView style="@style/Label" android:text="4. Dance" />
+        <Spinner android:id="@+id/danceSpinner" android:layout_width="match_parent" android:layout_height="52dp"
+            android:background="@drawable/box" android:paddingStart="12dp" />
+
+        <TextView style="@style/Label" android:text="5. Length" />
         <RadioGroup android:id="@+id/durationGroup" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:orientation="horizontal" android:checkedButton="@+id/dur5">
+            android:orientation="horizontal" android:checkedButton="@+id/dur10">
             <RadioButton android:id="@+id/dur5" style="@style/Chip" android:text="5 seconds" />
             <RadioButton android:id="@+id/dur10" style="@style/Chip" android:text="10 seconds" />
         </RadioGroup>
@@ -59,7 +81,7 @@
             android:textColor="#FFFFFF" android:backgroundTint="@color/hot" />
 
         <TextView style="@style/Hint" android:layout_marginTop="8dp"
-            android:text="Each video uses credits from your Kling API account and takes 1–5 minutes. Videos come without music." />
+            android:text="Uses credits from your Kling API account (one image and one video). Takes about 2–6 minutes." />
 
         <ProgressBar android:id="@+id/progress" style="@android:style/Widget.Material.ProgressBar.Horizontal"
             android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp"
@@ -67,7 +89,7 @@
         <TextView android:id="@+id/status" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="8dp" android:textSize="16sp" android:visibility="gone" />
 
-        <VideoView android:id="@+id/video" android:layout_width="match_parent" android:layout_height="420dp"
+        <VideoView android:id="@+id/video" android:layout_width="match_parent" android:layout_height="480dp"
             android:layout_marginTop="16dp" android:visibility="gone" />
         <LinearLayout android:id="@+id/resultRow" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="12dp" android:visibility="gone">
