@@ -75,6 +75,7 @@ class MainActivity : Activity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
         prefs = Prefs(this)
+        installCrashReporter()
 
         photo = findViewById(R.id.photo)
         placeholder = findViewById(R.id.placeholder)
@@ -118,6 +119,32 @@ class MainActivity : Activity() {
 
         savedInstanceState?.getString("photo")?.let { showPhoto(Uri.parse(it)) }
         savedInstanceState?.getString("song")?.let { showSong(Uri.parse(it), savedInstanceState.getInt("start")) }
+    }
+
+    private fun installCrashReporter() {
+        val crashFile = File(filesDir, "last-crash.txt")
+        val previous = Thread.getDefaultUncaughtExceptionHandler()
+        Thread.setDefaultUncaughtExceptionHandler { t, e ->
+            runCatching {
+                crashFile.writeText("Dance Booth ${BuildConfigLite.VERSION} on Android ${android.os.Build.VERSION.RELEASE} (${android.os.Build.MODEL})\n" + android.util.Log.getStackTraceString(e))
+                getSharedPreferences("dance_booth", MODE_PRIVATE).edit().remove("job").commit()
+            }
+            previous?.uncaughtException(t, e)
+        }
+        if (crashFile.exists()) {
+            val text = crashFile.readText()
+            crashFile.delete()
+            android.app.AlertDialog.Builder(this)
+                .setTitle("Dance Booth closed unexpectedly last time")
+                .setMessage("Tap Copy and paste it to Claude so it can be fixed.\n\n" + text.take(1500))
+                .setPositiveButton("Copy") { _, _ ->
+                    (getSystemService(CLIPBOARD_SERVICE) as android.content.ClipboardManager)
+                        .setPrimaryClip(android.content.ClipData.newPlainText("Dance Booth error", text))
+                    android.widget.Toast.makeText(this, "Copied", android.widget.Toast.LENGTH_SHORT).show()
+                }
+                .setNegativeButton("Close", null)
+                .show()
+        }
     }
 
     override fun onResume() {
@@ -169,9 +196,23 @@ class MainActivity : Activity() {
 
     private fun showPhoto(uri: Uri) {
         photoUri = uri
-        photo.setImageURI(uri)
-        photo.visibility = View.VISIBLE
-        placeholder.visibility = View.GONE
+        side.execute {
+            try {
+                val bmp = ImageDecoder.decodeBitmap(ImageDecoder.createSource(contentResolver, uri)) { d, info, _ ->
+                    d.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
+                    val w = info.size.width; val h = info.size.height
+                    val scale = minOf(1f, 1080f / maxOf(w, h))
+                    if (scale < 1f) d.setTargetSize((w * scale).toInt().coerceAtLeast(1), (h * scale).toInt().coerceAtLeast(1))
+                }
+                main.post {
+                    photo.setImageBitmap(bmp)
+                    photo.visibility = View.VISIBLE
+                    placeholder.visibility = View.GONE
+                }
+            } catch (e: Throwable) {
+                main.post { photoUri = null; show("Couldn't open that photo. Try another one (JPG or PNG).", false) }
+            }
+        }
     }
 
     private fun showSong(uri: Uri, startSec: Int) {
@@ -284,7 +325,7 @@ class MainActivity : Activity() {
                     .put("startUs", songStart.progress * 1_000_000L)
                 prefs.job = job
                 main.post { run(job) }
-            } catch (e: Exception) {
+            } catch (e: Throwable) {
                 main.post { fail(e.message ?: "Couldn't read that photo.") }
             }
         }
@@ -343,12 +384,19 @@ class MainActivity : Activity() {
                     val dir = File(cacheDir, "videos")
                     val raw = File(dir, "raw.mp4")
                     val out = File(dir, "dance-${System.currentTimeMillis()}.mp4")
+                    if (job.optBoolean("muxTried")) {
+                        raw.copyTo(out, overwrite = true)
+                        prefs.job = null
+                        main.post { done(out, "The dance is ready, but adding the song failed last time, so this copy has no music.") }
+                        return@execute
+                    }
+                    job.put("muxTried", true); save()
                     try {
                         val pcm = Audio.decode(this, Uri.parse(job.getString("song")), job.getLong("startUs"), job.getInt("duration") * 1_000_000L + 500_000)
                         Audio.mux(raw, pcm, out)
                         prefs.job = null
                         main.post { done(out, null) }
-                    } catch (e: Exception) {
+                    } catch (e: Throwable) {
                         raw.copyTo(out, overwrite = true)
                         prefs.job = null
                         main.post { done(out, "The dance is ready, but the song couldn't be added (${e.message}). Try an MP3 or M4A file.") }
@@ -356,7 +404,7 @@ class MainActivity : Activity() {
                 }
             } catch (e: InterruptedException) {
                 // app closing; the job resumes next time
-            } catch (e: Exception) {
+            } catch (e: Throwable) {
                 val msg = e.message ?: "Lost contact with Kling."
                 if (e is KlingClient.ApiException) prefs.job = null
                 main.post { fail(msg + if (e is KlingClient.ApiException) "" else " Reopen the app to try again.") }
