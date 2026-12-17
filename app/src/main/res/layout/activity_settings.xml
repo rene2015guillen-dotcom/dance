@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:padding="20dp">
+
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Kling API keys" android:textSize="26sp" android:fontFamily="sans-serif-black" />
+    <TextView style="@style/Hint" android:layout_marginTop="6dp"
+        android:text="Create an Access Key and Secret Key in the Kling AI developer console (API section). They're stored only on this phone and sent only to Kling." />
+
+    <TextView style="@style/Label" android:text="Access key" />
+    <EditText android:id="@+id/accessKey" style="@style/Field" android:inputType="text" android:importantForAutofill="no" />
+
+    <TextView style="@style/Label" android:text="Secret key" />
+    <EditText android:id="@+id/secretKey" style="@style/Field" android:inputType="textPassword" android:importantForAutofill="no" />
+
+    <TextView style="@style/Label" android:text="API address" />
+    <EditText android:id="@+id/baseUrl" style="@style/Field" android:inputType="textUri" />
+    <TextView style="@style/Hint" android:text="Leave as is unless Kling's console shows a different address for your account." />
+
+    <TextView style="@style/Label" android:text="Model" />
+    <EditText android:id="@+id/model" style="@style/Field" android:inputType="text" />
+    <TextView style="@style/Hint" android:text="The image-to-video model name from Kling's API docs." />
+
+    <Button android:id="@+id/saveKeys" android:layout_width="match_parent" android:layout_height="56dp"
+        android:layout_marginTop="24dp" android:text="Save" android:textColor="#FFFFFF" android:backgroundTint="@color/hot" />
+</LinearLayout>
+</ScrollView>

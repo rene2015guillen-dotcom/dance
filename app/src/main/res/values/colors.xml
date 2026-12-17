@@ -1,0 +1,9 @@
+<resources>
+    <color name="hot">#FF2E93</color>
+    <color name="sky">#2EC5FF</color>
+    <color name="sun">#FFD23F</color>
+    <color name="bg">#FFF4FB</color>
+    <color name="ink">#2A0F33</color>
+    <color name="muted">#6D4A77</color>
+    <color name="line">#F3C6E2</color>
+</resources>

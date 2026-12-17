@@ -1,0 +1,8 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- a little dancer: head, body, raised arm, kicking leg -->
+    <path android:fillColor="#FFFFFF" android:pathData="M54,30m-7,0a7,7 0,1 1,14 0a7,7 0,1 1,-14 0" />
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="6" android:strokeLineCap="round"
+        android:pathData="M54,40 L52,60 M54,44 L70,32 M54,46 L40,54 M52,60 L42,78 M52,60 L66,72" />
+    <path android:fillColor="#FFD23F" android:pathData="M76,26 l2,5 5,2 -5,2 -2,5 -2,-5 -5,-2 5,-2z" />
+</vector>
