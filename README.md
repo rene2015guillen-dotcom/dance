@@ -4,7 +4,7 @@ An Android app (Android 10+) that turns a photo of a person into a short video o
 
 ## Install
 
-Download **DanceBooth.apk** from the [latest release](../../releases/latest) in Chrome on your phone, tap the download, and allow installing from Chrome if Android asks.
+Download [DanceBooth.apk](https://github.com/rene2015guillen-dotcom/dance/raw/main/DanceBooth.apk) in Chrome on your phone, tap the download, and allow installing from Chrome if Android asks.
 
 ## Use
 
